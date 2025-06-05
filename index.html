@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pack de libros IA para emprendedores de NeuronaActiva. Invierte en ti mismo y transforma tu negocio con inteligencia artificial. Oferta limitada.">
+  <title>NeuronaActiva - Pack de Libros IA para Emprendedores en Chile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background-color: #f9fafb; color: #111827; }
+    nav { background: #111827; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { font-size: 1.25rem; font-weight: 800; }
+    nav .contact { font-size: 0.9rem; }
+    header { background: #1f2937; color: white; padding: 40px 20px; text-align: center; }
+    header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; }
+    .urgencia { background-color: #ef4444; color: white; text-align: center; padding: 10px; font-weight: bold; }
+    .countdown { font-size: 1.5rem; }
+    .mockup { text-align: center; padding: 40px; }
+    .mockup img { width: 90%; max-width: 500px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .mockup p { font-size: 1.1rem; color: #374151; }
+    .form-captura { background: #fff; margin: 0 auto; max-width: 500px; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; }
+    .form-captura input[type="text"], .form-captura input[type="email"] { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 4px; }
+    .form-captura button { background-color: #2563eb; color: white; padding: 12px 20px; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.3s; }
+    .form-captura button:hover { background-color: #1d4ed8; }
+    .libros { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 40px; }
+    .libro { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; }
+    .libro img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px; }
+    .libro h2 { font-size: 1.25rem; margin-top: 0; }
+    .libro p { font-size: 0.95rem; line-height: 1.5; }
+    .inversion { background: #e5f3ff; padding: 60px 20px; }
+    .inversion h3 { font-size: 2rem; text-align: center; margin-bottom: 30px; font-weight: 600; color: #1f2937; }
+    .inversion p { max-width: 800px; margin: 0 auto 20px; font-size: 1.05rem; line-height: 1.6; color: #374151; }
+    .inversion ul { list-style: circle inside; max-width: 800px; margin: 0 auto 20px; padding-left: 0; }
+    .inversion ul li { margin-bottom: 10px; font-size: 1rem; line-height: 1.6; }
+    .inversion .highlight { color: #2563eb; font-weight: 600; }
+    .valor { background: #ffffff; padding: 60px 20px; }
+    .valor h3 { font-size: 2rem; text-align: center; margin-bottom: 50px; font-weight: 600; color: #1f2937; }
+    .valor-container { display: flex; flex-direction: column; gap: 50px; max-width: 1200px; margin: 0 auto; }
+    .valor-item { display: flex; flex-wrap: wrap; background: #f3f4f6; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .valor-item:nth-child(even) { flex-direction: row-reverse; }
+    .valor-item img { width: 100%; max-width: 400px; object-fit: cover; }
+    .valor-text { padding: 30px; flex: 1; }
+    .valor-text h4 { font-size: 1.5rem; margin-bottom: 15px; color: #2563eb; }
+    .valor-text ul { list-style: disc inside; padding-left: 0; }
+    .valor-text ul li { margin-bottom: 10px; font-size: 1rem; line-height: 1.6; }
+    @media (max-width: 768px) {
+      .valor-item { flex-direction: column; }
+      .valor-item:nth-child(even) { flex-direction: column; }
+      .valor-item img { max-width: 100%; }
+    }
+    .testimonials { background: #ffffff; padding: 40px; text-align: center; }
+    .testimonials h3 { font-size: 1.5rem; margin-bottom: 20px; }
+    .testimonial { max-width: 600px; margin: 0 auto 20px; font-style: italic; color: #374151; }
+    .trust { background: #f3f4f6; padding: 40px; text-align: center; }
+    .trust h4 { font-size: 1.25rem; margin-bottom: 20px; }
+    .trust-icons img { width: 80px; margin: 0 15px; filter: grayscale(100%); transition: filter 0.3s; }
+    .trust-icons img:hover { filter: none; }
+    .cta { text-align: center; padding: 40px; }
+    .cta a { background-color: #2563eb; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-size: 1.2rem; font-weight: bold; transition: background-color 0.3s; }
+    .cta a:hover { background-color: #1d4ed8; }
+    .staff { background: #ffffff; padding: 40px; text-align: center; }
+    .staff h4 { font-size: 1.25rem; margin-bottom: 20px; }
+    .staff img { width: 150px; height: 150px;border-radius: 5%; margin-bottom: 15px;object-fit: fill; }
+    footer { background: #111827; color: #9ca3af; text-align: center; font-size: 0.9rem; padding: 20px; }
+    footer a { color: #9ca3af; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NeuronaActiva</div>
+    <div class="contact">Tel: +56 9 1234 5678 | Email: contacto@neuronaactiva.com</div>
+  </nav>
+
+  <header>
+    <h1>Invierte en ti: 4 Libros con IA por solo $12</h1>
+    <p>Llévate 4 libros valorados en $106 + 1 GRATIS. Oferta limitada.</p>
+  </header>
+
+  <div class="urgencia">
+    Oferta termina en <span id="countdown" class="countdown">24:00:00</span>
+  </div>
+
+  <section class="mockup">
+    <p>Este es tu pack completo: 4 libros prácticos, actuales y potentes para transformar tu negocio, tu aprendizaje y tu mentalidad. Una inversión mínima que puede marcar una gran diferencia. ¡Hazla hoy!</p>
+    <img src="Venta Libros/20250605_1114_Mockup de Portadas de Libros_remix_01jx0aebfyenptt4dx1b5ppy9x.png" alt="Mockup Pack de Libros IA">
+    
+  </section>
+
+  <!-- Llamado a la acción final -->
+  <section class="cta">
+    <p><strong>¡No dejes pasar esta oportunidad! Invertir en tu conocimiento es invertir en tu éxito.</strong></p>
+    <a href="https://pay.hotmart.com/B100138406T?off=cw1ue23t" target="_blank">Adquiere tu Pack Ahora</a>
+  </section>
+
+  <section class="libros">
+    <div class="libro">
+      <img src="Venta Libros/20250605_1135_Portada de Marketing Dinámico_simple_compose_01jx0bnd49enyvtc3a8p2m31bd.png" alt="Libro Marketing Automatizado">
+      <h2>📘 Marketing Automatizado con IA</h2>
+      <p>Descubre cómo atraer, convertir y fidelizar clientes usando herramientas de inteligencia artificial. Aprende a crear embudos, automatizar redes y atención al cliente, y optimizar tus campañas con prompts efectivos y casos reales.</p>
+    </div>
+    <div class="libro">
+      <img src="Venta Libros/20250604_1658_Contabilidad Inteligente con IA_simple_compose_01jwybqacsetrr9513bpqj4bws.png" alt="Libro Contabilidad con IA">
+      <h2>📗 Contabilidad con IA</h2>
+      <p>Comprende tus costos, mejora tu rentabilidad y toma decisiones inteligentes. Usa IA para automatizar tu contabilidad, proyectar ingresos y controlar tus finanzas sin ser contador. Incluye ejemplos prácticos y casos de éxito.</p>
+    </div>
+    <div class="libro">
+      <img src="Venta Libros/20250605_1143_Negocios e Inteligencia Artificial_simple_compose_01jx0c47c9e24aw5gb5z9dq3mv.png" alt="Libro Emprende con IA">
+      <h2>📙 Emprende con IA</h2>
+      <p>Lanza tu negocio desde cero con la ayuda de ChatGPT y otras herramientas IA. Desde la idea hasta la implementación, este libro te guía paso a paso para automatizar procesos, investigar el mercado y aumentar ventas. Bonus para crear tu web con IA.</p>
+    </div>
+    <div class="libro">
+      <img src="Venta Libros/20250605_1015_Crear Web con IA_simple_compose_01jx072x65ebtvbb4bha02bmxb.png" alt="Libro Marketing Automatizado">
+      <h2>📘 Crea tu página web GRATIS con IA</h2>
+      <p>Aprende a crear tu presencia en la web. Tu negocio en linea automatizado con Inteligencia Artificial GRATIS</p>
+    </div>
+    <div class="libro">
+      <img src="Venta Libros/20250605_0046_Portada Aprender con IA_simple_compose_01jwz6hte0etxrxc8ez2sf0cag.png" alt="Libro Aprende a Aprender">
+      <h2>🎁 Aprende a Aprender (BONO)</h2>
+      <p>Potencia tu aprendizaje con IA: crea planes personalizados, haz preguntas inteligentes y estudia más rápido con herramientas modernas. Incluye prompts listos, ejercicios y plantillas para alcanzar tus metas académicas o profesionales.</p>
+    </div>
+    
+  </section>
+
+  <section class="form-captura">
+    <h3>¿Quieres más información? Déjanos tu nombre y correo:</h3>
+    <form action="#" method="post">
+      <input type="text" name="nombre" placeholder="Tu Nombre" required>
+      <input type="email" name="email" placeholder="Tu Correo Electrónico" required>
+      <button type="submit">Recibir Detalles</button>
+    </form>
+  </section>
+  <section class="inversion">
+    <h3>Invierte en Ti: Construye tu Éxito en la Era Digital</h3>
+    <p>Imagina despertar cada mañana con la confianza de saber que tienes el conocimiento y las herramientas necesarias para competir en el mundo digital. Estos 4 libros no son simples lecturas; son el camino que te guía paso a paso para convertirte en el <span class="highlight">empresario exitoso</span> que siempre has soñado ser.</p>
+    <p>Al adquirir este pack, no solo obtienes información valiosa: estarás invirtiendo en <span class="highlight">tu futuro, tu crecimiento y tu libertad financiera</span>. Cada página está diseñada para:</p>
+    <ul>
+      <li><strong>Transformar tu mentalidad:</strong> Adopta una visión estratégica y aprende a pensar como un líder capaz de anticiparse a los cambios del mercado.</li>
+      <li><strong>Dominar la tecnología:</strong> Usa la inteligencia artificial para simplificar tareas, optimizar recursos y aumentar tu productividad sin depender de terceros.</li>
+      <li><strong>Construir cimientos sólidos:</strong> Desde entender tus costos hasta estructurar embudos de ventas, conocerás cada detalle que sustenta un negocio rentable.</li>
+      <li><strong>Crear ventajas competitivas:</strong> Conoce las herramientas de IA más innovadoras y aprende a usarlas para diferenciarte de la competencia y captar clientes de manera constante.</li>
+      <li><strong>Potenciar tus habilidades de aprendizaje:</strong> Desarrolla una metodología de estudio y autoevaluación que te permitirá asimilar nuevos conocimientos rápidamente y mantenerte a la vanguardia.</li>
+    </ul>
+    <p>Cada capítulo, cada ejemplo y cada ejercicio han sido elegidos para que sientas el <span class="highlight">poder de la acción</span>. No esperes más: este es el momento de dar el salto y <span class="highlight">tomar el control de tu destino profesional</span>.</p>
+  </section>
+  <!-- Llamado a la acción final -->
+  <section class="cta">
+    <p><strong>¡No dejes pasar esta oportunidad! Invertir en tu conocimiento es invertir en tu éxito.</strong></p>
+    <a href="https://pay.hotmart.com/B100138406T?off=cw1ue23t" target="_blank">Adquiere tu Pack Ahora</a>
+  </section>
+  <section class="valor">
+    <h3>¿Qué Aprenderás en Cada Libro?</h3>
+    <div class="valor-container">
+      <div class="valor-item">
+        <img src="Venta Libros/20250605_1135_Portada de Marketing Dinámico_simple_compose_01jx0bnd49enyvtc3a8p2m31bd.png" alt="Valor Marketing IA">
+        <div class="valor-text">
+          <h4>Marketing Automatizado para tu negocio con IA</h4>
+          <ul>
+            <li><strong>Capítulo 1:</strong> Fundamentos del Marketing Moderno (Pilar de marca, captación y conversión con IA).</li>
+            <li><strong>Capítulo 2:</strong> Plan de Marketing con IA (Cómo construir pasos con casos reales).</li>
+            <li><strong>Capítulo 3:</strong> Marketing Automatizado (Beneficios, herramientas y ejemplos prácticos).</li>
+            <li><strong>Capítulo 4:</strong> IA en Marketing (Herramientas 2024-2025 y creación de contenido eficiente).</li>
+            <li><strong>Capítulos 5-7:</strong> Embudos y Captación (Cómo crear embudos, email marketing y automatización paso a paso).</li>
+          
+          </ul>
+          <p>“Marketing para tu negocio con IA” no es solo un libro: es un impulso, una guía y una brújula para emprendedores que quieren avanzar con inteligencia y corazón.
+
+Si alguna vez sentiste que el marketing era complicado, caro o solo para expertos… este libro es para ti. Aquí descubrirás cómo usar la inteligencia artificial como aliada para automatizar, crecer y conectar con tus clientes, sin perder el toque humano que hace única a tu marca.
+
+Aprenderás paso a paso a crear un plan de marketing, automatizar tareas clave, generar contenido sin estrés, captar clientes en piloto automático y escalar tu negocio con herramientas accesibles. Todo con ejemplos reales, ejercicios prácticos y un enfoque directo y cercano.
+
+Porque automatizar no significa volverte un robot. Significa liberarte para dedicar más tiempo a lo que amas.
+
+Este libro es una herramienta de libertad. Es para ti, que sueñas con un negocio más rentable, más organizado y más humano… potenciado por la tecnología del presente.
+</p>
+        </div>
+      </div>
+      <div class="valor-item">
+        <img src="Venta Libros/20250604_1658_Contabilidad Inteligente con IA_simple_compose_01jwybqacsetrr9513bpqj4bws.png" alt="Valor Contabilidad IA">
+        <div class="valor-text">
+          <h4>Contabilidad para tu negocio con IA</h4>
+          <ul>
+            <li><strong>Capítulo 1:</strong> Importancia de conocer tus costos (Control, costos vs gastos y rentabilidad).</li>
+            <li><strong>Capítulo 2:</strong> Introducción a la contabilidad (Conceptos básicos y casos prácticos).</li>
+            <li><strong>Capítulo 3:</strong> Estados contables (Cómo leer balance, resultados y flujo de caja).</li>
+            <li><strong>Capítulo 4:</strong> Materiales y tiempos (Medición de procesos y optimización).</li>
+            <li><strong>Capítulos 5-6:</strong> Contabilidad con IA (Automatización de gastos, proyecciones y casos de éxito).</li>
+            <li><strong>Capítulo 7:</strong> Interpretación de EERR (Activos, pasivos y alertas financieras).</li>
+          </ul>
+          <p>📘 Contabilidad con IA para tu negocio
+¿Contabilidad? Sí. Pero sin estrés, sin tecnicismos innecesarios y con el poder de la inteligencia artificial de tu lado.
+
+Este libro es una brújula para emprendedores que quieren entender sus números, tomar decisiones más inteligentes y controlar sus costos sin ser contadores.
+
+Aquí aprenderás los conceptos clave de forma clara y directa: qué es el costo, cómo se calculan los márgenes, cómo organizar tus datos financieros… Y, sobre todo, cómo la IA puede ayudarte a automatizar, analizar y visualizar tus finanzas sin enredarte en papeles o fórmulas complejas.
+
+Porque entender tu negocio no es opcional. Es lo que separa el caos del crecimiento. Este libro te enseña a mirar tus finanzas con claridad y tomar el control, paso a paso.</p>
+        </div>
+      </div>
+      <div class="valor-item">
+        <img src="Venta Libros/20250605_1143_Negocios e Inteligencia Artificial_simple_compose_01jx0c47c9e24aw5gb5z9dq3mv.png" alt="Valor Emprende IA">
+        <div class="valor-text">
+          <h4>Emprende con Inteligencia Artificial</h4>
+          <ul>
+            <li><strong>Capítulos 1-2:</strong> Fundamentos de IA en negocios (IA, ChatGPT y beneficios).</li>
+            <li><strong>Capítulos 3-4:</strong> Prompts y Plan de Negocio (Cómo diseñar prompts efectivos y objetivos SMART).</li>
+            <li><strong>Capítulos 5-7:</strong> Estudio activo y evaluación (Técnicas de estudio y autoevaluaciones con IA).</li>
+            <li><strong>Capítulos 8-11:</strong> Actualización profesional con IA (Herramientas, ética y mentalidad de aprendizaje continuo).</li>
+          </ul>
+          <p>.
+
+📙 Emprende con Inteligencia Artificial
+Este libro es una invitación a dar el primer paso. Sin miedo, con propósito y con la tecnología como aliada.
+
+“Emprende con Inteligencia Artificial” está pensado para soñadores con ganas de crear algo propio, pero también con dudas, poco tiempo o miedo al error. Aquí encontrarás cómo usar herramientas de IA para aterrizar ideas, validar mercados, crear productos, automatizar procesos y lanzar tu negocio más rápido de lo que imaginabas.
+
+No necesitas ser experto en tecnología: necesitas una mentalidad emprendedora y el deseo de hacer que las cosas pasen.
+
+Este libro es tu socio silencioso, tu empujón inicial, tu mapa en un mundo nuevo. Porque emprender con IA ya no es del futuro. Es del presente, y está al alcance de tu mano.
+
+</p>
+        </div>
+      </div>
+        <div class="valor-item">
+        <img src="Venta Libros/20250605_1015_Crear Web con IA_simple_compose_01jx072x65ebtvbb4bha02bmxb.png" alt="Valor Emprende IA">
+        <div class="valor-text">
+          <h4>Crea tu página web para tu negocio con IA</h4>
+          <ul>
+            <li><strong>Capítulos 1-2:</strong> Fundamentos de IA en negocios (IA, ChatGPT y beneficios).</li>
+            <li><strong>Capítulos 3-4:</strong> Prompts y Plan de Negocio (Cómo diseñar prompts efectivos y objetivos SMART).</li>
+            <li><strong>Capítulos 5-7:</strong> Estudio activo y evaluación (Técnicas de estudio y autoevaluaciones con IA).</li>
+            <li><strong>Capítulos 8-11:</strong> Actualización profesional con IA (Herramientas, ética y mentalidad de aprendizaje continuo).</li>
+          </ul>
+          <p>📕 Crea tu página web con IA
+Tener una web profesional ya no es un privilegio reservado para expertos o grandes empresas. Es tuyo. Y empieza aquí.
+
+“Crea tu página web con IA” es más que un manual técnico. Es una guía clara y accesible para que cualquier emprendedor pueda construir una web que represente su negocio, automatice tareas y convierta visitantes en clientes, todo con ayuda de herramientas de inteligencia artificial.
+
+Aprenderás desde lo básico —dominio, hosting, estructura— hasta cómo usar IA para redactar textos, optimizar diseño, mejorar el SEO y automatizar publicaciones. Todo explicado paso a paso, sin enredos, y con el foco puesto en que tú tomes el control de tu presencia digital.
+
+Porque una web bien hecha no solo informa: inspira, vende y abre puertas. Este libro te enseña a crearla tú mismo, sin depender de nadie.</p>
+        </div>
+      </div>
+      <div class="valor-item">
+        <img src="Venta Libros/20250605_0046_Portada Aprender con IA_simple_compose_01jwz6hte0etxrxc8ez2sf0cag.png" alt="Valor Aprende a Aprender IA">
+        <div class="valor-text">
+          <h4>Aprende a Aprender con IA (BONO)</h4>
+          <ul>
+            <li><strong>Capítulo 1:</strong> Contexto del aprendizaje actual (Era del conocimiento y neuroeducación).</li>
+            <li><strong>Capítulo 2:</strong> IA y Prompts para aprender (Tipos de IA útiles y diseños de prompts efectivos).</li>
+            <li><strong>Capítulo 3:</strong> Diseño de planes personalizados (Objetivos SMART y estructura de estudio con IA).</li>
+            <li><strong>Capítulo 4:</strong> Técnicas de estudio activo (Feynman, simulaciones y autoevaluación con IA).</li>
+            <li><strong>Capítulo 5:</strong> Evaluación y retroalimentación instantánea (Cómo usar IA para corregir errores y reforzar comprensión).</li>
+            <li><strong>Capítulo 6:</strong> Aplicaciones prácticas (IA para idiomas, matemáticas y analogías en ciencias).</li>
+            <li><strong>Capítulo 7:</strong> IA como mentor continuo (Asesorías personalizadas y proyectos reales).</li>
+            <li><strong>Capítulo 8:</strong> Herramientas avanzadas (Comparativas de plataformas educativas y recursos 2024-2025).</li>
+            <li><strong>Capítulo 9:</strong> Riesgos y ética (Evitar dependencia, pensamiento crítico y uso responsable de IA).</li>
+            <li><strong>Capítulo 10:</strong> Mentalidad de aprendizaje continuo (Cómo mantenerte vigente y enseñar con IA).</li>
+            <li><strong>Apéndices:</strong> 50 Prompts listos, plantillas de plan mensual y diario de estudio.</li>
+          </ul>
+          <p>📗 Aprende a aprender con IA
+Este libro es un recordatorio poderoso: nunca es tarde para aprender, ni demasiado pronto para hacerlo mejor.
+
+“Aprende a aprender con IA” es una guía para quienes sienten que el mundo cambia más rápido de lo que pueden seguir. Aquí descubrirás cómo convertir la inteligencia artificial en tu compañera de estudio, ayudándote a entender más, memorizar mejor y aplicar lo aprendido con criterio.
+
+No se trata solo de estudiar con ChatGPT o herramientas de IA, sino de desarrollar una nueva mentalidad de aprendizaje continuo, consciente y estratégico. Incluye ejercicios, prompts, casos reales y reflexiones para que no solo aprendas más rápido, sino también de forma más profunda.
+
+Porque aprender no es acumular datos. Es evolucionar. Y con la IA, ese camino puede ser más accesible y transformador que nunca.
+
+</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="testimonials">
+    <h3>Lo que dicen nuestros lectores</h3>
+    <div class="testimonial">"Gracias a estos libros, nuestra estrategia de marketing se volvió 10x más efectiva. ¡No podríamos estar más contentos!" - <strong>María L.</strong></div>
+    <div class="testimonial">"La guía de contabilidad con IA me permitió ahorrar 20 horas al mes en tareas financieras. Imprescindible para emprendedores." - <strong>Carlos P.</strong></div>
+    <div class="testimonial">"Aprender con IA cambió completamente mi forma de estudiar. ¡Los resultados académicos y profesionales hablan por sí solos!" - <strong>Andrea G.</strong></div>
+  </section>
+
+  <!-- Iconos de confianza y enlaces a reseñas -->
+  <section class="trust">
+    <h4>Empresas y medios que nos respaldan</h4>
+    <div class="trust-icons">
+      <img src="Venta Libros/Google-Review-Logo.avif" alt="Google Rating">
+      <img src="Venta Libros/review-yelp-logo.png" alt="Yelp Rating">
+      <img src="Venta Libros/clutchimga.webp" alt="Clutch Co.">
+      <img src="Venta Libros/facebook-reviews-logo.png.webp" alt="Facebook Reviews">
+    </div>
+    <p><a href="#" target="_blank">Ver más reseñas en Google</a> | <a href="#" target="_blank">Leer testimonios en Facebook</a></p>
+  </section>
+
+  <!-- Sección de autor/personal -->
+  <section class="staff">
+    <h4>Conoce al autor</h4>
+    <img src="Venta Libros/20250605_0221_Emprendedor Natural_simple_compose_01jwzbznrqeh0rwngk1a6wsnay.png" alt="Foto del Autor">
+    <p>Juan Valle, fundador de NeuronaActiva, es emprendedor, experto en marketing digital y entusiasta de la inteligencia artificial. Con más de 10 años de experiencia ayudando a empresas a crecer, su misión es empoderarte con conocimientos prácticos y actuales.</p>
+  </section>
+
+  <!-- Llamado a la acción final -->
+  <section class="cta">
+    <p><strong>¡No dejes pasar esta oportunidad! Invertir en tu conocimiento es invertir en tu éxito.</strong></p>
+    <a href="https://pay.hotmart.com/B100138406T?off=cw1ue23t" target="_blank">Adquiere tu Pack Ahora</a>
+  </section>
+
+  <!-- Pie de página con contacto y ubicación -->
+  <footer>
+    <p>NeuronaActiva - Libros IA para Emprendedores</p>
+    <p>Dirección: Santiago, Chile | Tel: +56 9 1234 5678 | Email: contacto@neuronaactiva.com</p>
+    <p>&copy; 2025 NeuronaActiva.com | Todos los derechos reservados</p>
+  </footer>
+
+<script>
+  // Contador regresivo de 15 minutos con milisegundos (HH:MM:SS.mmm)
+  const countdown = document.getElementById('countdown');
+  let timeLeft = 15 * 60 * 1000; // en milisegundos
+
+  const interval = setInterval(() => {
+    if (timeLeft <= 0) {
+      countdown.textContent = "00:00:00.000";
+      clearInterval(interval);
+      return;
+    }
+    const totalSeconds = Math.floor(timeLeft / 1000);
+    const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+    const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+    const seconds = String(totalSeconds % 60).padStart(2, '0');
+    const milliseconds = String(timeLeft % 1000).padStart(3, '0');
+    countdown.textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+    timeLeft -= 33; // Actualiza cada 33 ms (~30 FPS, suave para el ojo humano)
+  }, 33);
+</script>
+
+
+
+<!-- POPUP DE OFERTA RELÁMPAGO -->
+<style>
+  .popup-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center;
+    z-index: 9999; opacity: 0; visibility: hidden; transition: opacity 0.3s;
+  }
+  .popup-overlay.show { opacity: 1; visibility: visible; }
+  .popup-relampago {
+    background: #fff; border-radius: 18px; max-width: 380px; width: 95%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3); padding: 32px 24px 24px 24px;
+    text-align: center; position: relative; animation: popupIn 0.5s;
+  }
+  @keyframes popupIn { from { transform: scale(0.9); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+  .popup-relampago h2 { color: #ef4444; margin-bottom: 16px; font-size: 1.6rem; }
+  .popup-relampago p { margin-bottom: 18px; color: #374151; }
+  .popup-countdown {
+    font-size: 1.3rem; font-weight: bold; color: #2563eb; margin-bottom: 20px;
+  }
+  .popup-relampago .boton-compra {
+    background: #10b981; color: #fff; font-weight: 700; font-size: 1.1rem;
+    padding: 13px 26px; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px;
+    transition: background 0.25s;
+  }
+  .popup-relampago .boton-compra:hover { background: #059669; }
+  .popup-relampago .cerrar-popup {
+    position: absolute; top: 14px; right: 18px; background: none; border: none;
+    font-size: 1.35rem; color: #888; cursor: pointer;
+  }
+</style>
+
+<div class="popup-overlay" id="popupOferta">
+  <div class="popup-relampago">
+    <button class="cerrar-popup" onclick="document.getElementById('popupOferta').classList.remove('show')">&times;</button>
+    <h2>¡Oferta Relámpago!</h2>
+    <p><strong>Llévate el pack completo de 4 libros con IA <span style="color:#ef4444;">solo por $9 USD</span> (precio normal $12)</strong></p>
+    <div class="popup-countdown" id="ofertaCountdown">05:00</div>
+    <p>Esta oferta exclusiva termina en:</p>
+    <button class="boton-compra"
+      onclick="window.open('https://pay.hotmart.com/B100138406T?off=cw1ue23t', '_blank')">Comprar ahora por $9</button>
+    <p style="margin-top:15px;font-size:0.98em;color:#ef4444;">¡No dejes pasar esta oportunidad única!</p>
+  </div>
+</div>
+
+<script>
+  // Mostrar popup 1 segundo después de cargar la página
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => {
+      document.getElementById('popupOferta').classList.add('show');
+    }, 15000);
+    // Timer de 5 minutos
+    let tiempo = 300;
+    const cuenta = document.getElementById('ofertaCountdown');
+    const popup = document.getElementById('popupOferta');
+    const intervalo = setInterval(() => {
+      if (!popup.classList.contains('show')) { clearInterval(intervalo); return; }
+      let min = String(Math.floor(tiempo / 60)).padStart(2,'0');
+      let seg = String(tiempo % 60).padStart(2,'0');
+      cuenta.textContent = `${min}:${seg}`;
+      if (tiempo <= 0) {
+        popup.classList.remove('show');
+        clearInterval(intervalo);
+      }
+      tiempo=-3;
+    }, 1000);
+  });
+</script>
+
+<!-- POPUP Segunda Oferta Relámpago -->
+<style>
+  .popup2-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center;
+    z-index: 99999; opacity: 0; visibility: hidden; transition: opacity 0.3s;
+  }
+  .popup2-overlay.show { opacity: 1; visibility: visible; }
+  .popup2-relampago {
+    background: #fff; border-radius: 18px; max-width: 380px; width: 95%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2); padding: 32px 24px 24px 24px;
+    text-align: center; position: relative; animation: popupIn2 0.4s;
+  }
+  @keyframes popupIn2 { from { transform: scale(0.96); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+  .popup2-relampago h2 { color: #ef4444; margin-bottom: 14px; font-size: 1.38rem; }
+  .popup2-relampago p { margin-bottom: 16px; color: #374151; }
+  .popup2-countdown {
+    font-size: 1.18rem; font-weight: bold; color: #2563eb; margin-bottom: 16px;
+  }
+  .popup2-relampago .boton-compra2 {
+    background: #10b981; color: #fff; font-weight: 700; font-size: 1.1rem;
+    padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px;
+    transition: background 0.23s;
+  }
+  .popup2-relampago .boton-compra2:hover { background: #059669; }
+  .popup2-relampago .cerrar-popup2 {
+    position: absolute; top: 12px; right: 16px; background: none; border: none;
+    font-size: 1.24rem; color: #888; cursor: pointer;
+  }
+</style>
+
+<div class="popup2-overlay" id="popup2Oferta">
+  <div class="popup2-relampago">
+    <button class="cerrar-popup2" onclick="document.getElementById('popup2Oferta').classList.remove('show')">&times;</button>
+    <h2>¡Última oportunidad relámpago!</h2>
+    <p><strong>¿Aún no aprovechas el pack? <br> Ahora puedes llevártelo <span style='color:#ef4444;'>¡solo por $9 USD!</span></strong></p>
+    <div class="popup2-countdown" id="oferta2Countdown">01:00</div>
+    <p>Esta oferta expira en:</p>
+    <button class="boton-compra2"
+      onclick="window.open('https://pay.hotmart.com/B100138406T?off=cw1ue23t', '_blank')">Comprar ahora por $8.7</button>
+    <p style="margin-top:13px;font-size:0.98em;color:#ef4444;">¡Esta es tu última oportunidad de precio especial!</p>
+  </div>
+</div>
+
+<script>
+  // Mostrar el segundo popup 6.5 minutos después de cargar la página
+  setTimeout(() => {
+    document.getElementById('popup2Oferta').classList.add('show');
+    let tiempo2 = 60; // segundos (1 minuto)
+    const cuenta2 = document.getElementById('oferta2Countdown');
+    const popup2 = document.getElementById('popup2Oferta');
+    const intervalo2 = setInterval(() => {
+      if (!popup2.classList.contains('show')) { clearInterval(intervalo2); return; }
+      let min2 = String(Math.floor(tiempo2 / 60)).padStart(2,'0');
+      let seg2 = String(tiempo2 % 60).padStart(2,'0');
+      cuenta2.textContent = `${min2}:${seg2}`;
+      if (tiempo2 <= 0) {
+        popup2.classList.remove('show');
+        clearInterval(intervalo2);
+      }
+      tiempo2--;
+    }, 1000);
+  }, 37500); // 6.5 minutos = 390000 milisegundos
+</script>
+
+</body>
+</html>
